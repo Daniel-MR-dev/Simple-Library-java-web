@@ -1,0 +1,31 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Livros</title>
+</head>
+<body>
+<h1>Livros</h1>
+<a href="/books/new">Novo livro</a>
+<table>
+    <thead>
+    <tr><th>ID</th><th>Título</th><th>Autor</th><th>ISBN</th><th>Quantidade</th><th>Estado</th><th>Ações</th></tr>
+    </thead>
+    <tbody>
+    <tr th:each="book : ${books}">
+        <td th:text="${book.id}"></td>
+        <td th:text="${book.title}"></td>
+        <td th:text="${book.author}"></td>
+        <td th:text="${book.isbn}"></td>
+        <td th:text="${book.quantity}"></td>
+        <td th:text="${book.available} ? 'Disponível' : 'Emprestado'"></td>
+        <td>
+            <a th:href="@{/books/edit/{id}(id=${book.id})}">Editar</a>
+            <a th:href="@{/books/delete/{id}(id=${book.id})}" onclick="return confirm('Excluir?')">Excluir</a>
+        </td>
+    </tr>
+    </tbody>
+</table>
+<a href="/loans">Gerenciar Empréstimos</a>
+</body>
+</html>

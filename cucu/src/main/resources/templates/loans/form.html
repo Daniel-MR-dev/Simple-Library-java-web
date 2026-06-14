@@ -1,0 +1,30 @@
+<!DOCTYPE html>
+<html xmlns:th="http://www.thymeleaf.org">
+<head>
+    <meta charset="UTF-8" />
+    <title>Novo Empréstimo</title>
+</head>
+<body>
+<h1>Novo Empréstimo</h1>
+<form th:action="@{/loans}" method="post">
+    <div>
+        <label>Livro</label>
+        <select name="bookId">
+            <option th:each="book : ${books}" th:value="${book.id}" th:text="${book.title}"></option>
+        </select>
+    </div>
+    <div>
+        <label>Tomador</label>
+        <input name="borrower" />
+    </div>
+    <div>
+        <label>Dias</label>
+        <input name="days" value="14" />
+    </div>
+    <div>
+        <button type="submit">Emprestar</button>
+    </div>
+</form>
+<a href="/loans">Voltar</a>
+</body>
+</html>
